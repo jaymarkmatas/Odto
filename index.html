@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Monthsary Luv - Page 3</title>
+<style>
+  /* Reset and base styles */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    min-height: 100vh;
+    width: 100%;
+    background: radial-gradient(circle, #8b0000 0%, #4a0000 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    position: relative;
+    padding: 20px;
+  }
+
+  /* Main presentation wrapper */
+  .bouquet-showcase {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 3;
+    width: 100%;
+    max-width: 500px;
+    animation: zoomIn3D 1.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    perspective: 1200px; /* Perspective depth for the 3D rotation */
+  }
+
+  @keyframes zoomIn3D {
+    0% { transform: scale(0) rotate(-8deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  /* 3D Bouquet Image Styling */
+  .bouquet-image {
+    width: 85vw;
+    max-width: 380px;
+    height: auto;
+    max-height: 58vh;
+    object-fit: contain;
+    border-radius: 28px;
+    
+    /* Layered 3D depth drop shadows */
+    box-shadow: 
+      0 10px 20px rgba(0, 0, 0, 0.4),
+      0 30px 60px rgba(0, 0, 0, 0.6),
+      0 0 35px rgba(212, 175, 55, 0.25); /* Subtle warm gold glow to match the wrap accents */
+    margin-bottom: 25px;
+    
+    /* Gentle 3D floating animation */
+    animation: floatRealistic 4.5s ease-in-out infinite alternate;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  @keyframes floatRealistic {
+    0% { 
+      transform: translateY(0px) rotateX(3deg) rotateY(-4deg) rotateZ(-1deg); 
+    }
+    100% { 
+      transform: translateY(-20px) rotateX(-4deg) rotateY(4deg) rotateZ(1.5deg); 
+    }
+  }
+
+  /* Sweet Typography Below Bouquet */
+  .sweet-text {
+    font-size: 2.2em;
+    font-weight: bold;
+    color: white;
+    /* Soft text glow matching red and gold highlights */
+    text-shadow: 
+      0 4px 8px rgba(0,0,0,0.85), 
+      0 0 25px rgba(255, 46, 99, 0.85),
+      0 0 12px rgba(214, 175, 55, 0.5);
+    letter-spacing: 0.8px;
+    padding: 0 10px;
+    animation: textPulse 2.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes textPulse {
+    0% { transform: scale(0.97); }
+    100% { transform: scale(1.03); }
+  }
+
+  /* Falling background elements */
+  .falling {
+    position: absolute;
+    top: 0;
+    width: 30px;
+    height: 30px;
+    opacity: 0.25;
+    font-size: 24px;
+    user-select: none;
+    pointer-events: none;
+    animation-name: fall;
+    animation-timing-function: linear;
+    z-index: 1;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(100vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  /* Screen Responsiveness adjustments */
+  @media (max-width: 480px) {
+    .bouquet-image {
+      max-width: 295px;
+      margin-bottom: 22px;
+    }
+    .sweet-text { 
+      font-size: 1.65em; 
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="bouquet-showcase">
+    <!-- Using your specific bouquet file from image_3bef7c.jpg locally -->
+    <img src="images\bouquet.jpg" alt="Realistic Bouquet" class="bouquet-image">
+    
+    <!-- Title Text Request -->
+    <h2 class="sweet-text">Flowers for you luv 💐❤️</h2>
+  </div>
+
+  <script>
+    const backgroundEmojis = ['💖', '💕', '❤️', '🌹', '✨', '💐'];
+
+    function createDrift() {
+      const driftItem = document.createElement('div');
+      driftItem.className = 'falling';
+      driftItem.textContent = backgroundEmojis[Math.floor(Math.random() * backgroundEmojis.length)];
+      driftItem.style.left = Math.random() * 100 + 'vw';
+
+      const duration = Math.random() * 6 + 6;
+      driftItem.style.animationDuration = duration + 's';
+
+      document.body.appendChild(driftItem);
+      setTimeout(() => {
+        driftItem.remove();
+      }, duration * 1000);
+    }
+
+    setInterval(createDrift, 400);
+  </script>
+
+</body>
+</html>
